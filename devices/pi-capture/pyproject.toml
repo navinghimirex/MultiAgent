@@ -1,0 +1,36 @@
+[project]
+name = "pi-capture"
+version = "0.1.0"
+description = "Bluetooth microphone capture service for Raspberry Pi 5 streaming audio frames to the transcription backend."
+authors = [{ name = "MultiAgent Team" }]
+requires-python = ">=3.11"
+dependencies = [
+    "pydantic>=2.8.0",
+    "sounddevice>=0.4.7",
+    "numpy>=2.1.0",
+    "websockets>=12.0",
+    "aiofiles>=24.1.0",
+    "loguru>=0.7.2",
+]
+
+[project.optional-dependencies]
+test = [
+    "pytest>=8.2.2",
+    "pytest-asyncio>=0.24.0",
+    "pytest-cov>=5.0.0",
+]
+dev = [
+    "ruff>=0.7.0",
+] + test
+
+[tool.pytest.ini_options]
+asyncio_mode = "strict"
+addopts = "--cov=pi_capture --cov-report=term-missing --cov-fail-under=100"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"

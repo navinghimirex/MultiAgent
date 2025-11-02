@@ -1,0 +1,17 @@
+[Unit]
+Description=Pi Bluetooth Microphone Capture
+After=network-online.target bluetooth.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=pi
+WorkingDirectory=/opt/pi-capture
+ExecStart=/opt/pi-capture/.venv/bin/python -m pi_capture.service
+Restart=always
+RestartSec=3
+Environment=PI_CAPTURE_DEVICE_NAME=MyMic
+Environment=PI_CAPTURE_ENDPOINT=ws://transcription:8765/audio
+
+[Install]
+WantedBy=multi-user.target
